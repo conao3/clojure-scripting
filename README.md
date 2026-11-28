@@ -1,6 +1,12 @@
-# clojure-scripting
+<p align="center"><img src="docs/assets/banner.png" alt="clojure-scripting: Clojure scripts that fetch web pages and parse their HTML" width="880"></p>
 
-A Clojure scripting toolkit for web scraping and HTML parsing tasks.
+<p align="center"><strong>Clojure scripts that fetch web pages and parse their HTML</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-scripting" alt="License"></a> <a href="https://github.com/conao3/clojure-scripting/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-scripting?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>clojure-scripting</h1>
 
 ## Overview
 
