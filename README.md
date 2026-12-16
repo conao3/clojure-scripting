@@ -30,11 +30,44 @@ cd clojure-scripting
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| org.clojure/clojure | 1.12.0 | Core language |
-| org.clj-commons/hickory | 0.7.7 | HTML parsing and manipulation |
-| org.babashka/http-client | 0.4.23 | HTTP requests |
+| org.clojure/clojure | 1.12.8 | Core language |
+| org.clj-commons/hickory | 0.7.8 | HTML parsing and manipulation |
+| org.babashka/http-client | 0.4.26 | HTTP requests |
 
 ## Usage
+
+### Extract listings from saved HTML
+
+Parse a UTF-8 HTML file and print one EDN vector to standard output:
+
+```bash
+clojure -M:residia test/fixtures/listings.html
+```
+
+Pass `-` instead of a filename to read UTF-8 HTML from standard input.
+Use `--help` for usage. Invalid arguments and unreadable inputs produce
+an error on standard error and a nonzero exit status.
+
+The same extractor works directly from a Clojure script or REPL:
+
+```clojure
+(require '[scripting.residia-scripting :as residia])
+
+(residia/parse-listings
+ "<article class='col-lg bg-white'>
+    <h3>Maple House</h3><p>Renovated<br>1–3 bedrooms</p>
+    <a href='/housing/maple'>Details</a>
+  </article>")
+;; => [{:name "Maple House", :details "Renovated 1–3 bedrooms", :href "/housing/maple"}]
+```
+
+The extractor returns elements with both `col-lg` and `bg-white` classes
+in document order. It uses the first nonblank `h3`, paragraph, and anchor
+`href` in each card. Missing fields are `nil`; if no cards match, the
+result is `[]`. Text whitespace is normalized, and relative links stay
+relative. The extractor does not fetch pages, follow links, or run scripts.
+
+### Fetch and parse a page in your own script
 
 Start a REPL with the project dependencies:
 
@@ -60,14 +93,23 @@ Example of fetching and parsing HTML:
 (s/select (s/tag :h1) page)
 ```
 
+## Tests
+
+```bash
+clojure -M:test
+```
+
+Tests use synthetic HTML fixtures and do not make HTTP requests. Clojure CLI
+may need to download dependencies on the first run if they are not cached.
+
 ## Project Structure
 
 ```
 .
 ├── deps.edn                          # Project dependencies
-└── src/
-    └── scripting/
-        └── residia_scripting.clj     # Example scraping script
+├── src/scripting/
+│   └── residia_scripting.clj         # HTML extractor and CLI
+└── test/                             # Offline fixtures and tests
 ```
 
 ## License
